@@ -25,3 +25,7 @@
 - Repository maturity, supported social platforms, and production readiness are `[Prototype / Active Development / Benchmark]`; verify exact API terms, rate limits, credentials, and test coverage in the repository before deployment.
 
 Modular social media sentiment analysis pipeline, SQLite store, and FastAPI service.
+
+## License
+
+Released under the [MIT License](LICENSE). This license applies to the source code and documentation only—not to third-party social media APIs, scraped posts, datasets, or user records.
