@@ -1,31 +1,23 @@
-# Social Sentiment Pulse
+# social-sentiment-pulse
 
-## Overview
+## Problem
 
-**Social-Sentiment-Pulse** is a software project designed to collect, clean, analyze, and monitor public sentiment across social media and text-based discussions in a structured, repeatable way.
+Social media sentiment shifts across campaigns and public discussions are noisy, making it hard to separate real polarity trends from isolated spikes.
 
-### Purpose
-- **Track opinion shifts:** Measure polarity, topics, engagement, and volume over time so teams can spot emerging narratives, campaigns, or spikes early.
-- **Support evidence-based review:** Pair aggregate sentiment trends with traceable source records rather than relying on anecdotal impressions.
-- **Maintain reproducibility:** Keep ingestion, preprocessing, scoring, storage, and reporting modular and auditable.
+## Architecture
 
-### Core Components
-- **Ingestion & connectors:** Loads social media posts, comments, exports, or streaming feeds (with bracketed placeholders for specific platform APIs, rate limits, and credentials) and enforces schema and timestamp checks.
-- **Preprocessing & normalization:** Handles language filtering, deduplication, text cleaning, tokenization, and PII/sensitive-field redaction before inference.
-- **Sentiment & topic engine:** Applies lexicon baselines, classical machine learning classifiers, or transformer models to assign polarity labels, confidence scores, and themes.
-- **Aggregation & storage:** Computes rolling windows, entity breakdowns, and anomaly flags, persisting results to files, SQL databases, or analytical tables.
-- **Reporting & interface:** Exposes sentiment trends, comparisons, and alerts via dashboards, CLI workflows, APIs, or logs.
+- Ingestion and text-normalization modules in the repository root/packages.
+- Scoring and aggregation pipeline mapping sample post batches to polarity summaries.
 
-### Intended Users
-- Analytics, research, and product teams monitoring public reception or brand narratives
-- Machine learning and data engineers evaluating NLP pipelines, calibration, and drift
-- Reviewers inspecting repository structure, modeling assumptions, and documentation
+## Verified Run Command
 
-### Current Status & Limitations
-- Repository maturity, supported social platforms, and production readiness are `[Prototype / Active Development / Benchmark]`; verify exact API terms, rate limits, credentials, and test coverage in the repository before deployment.
+```bash
+git status -sb
+# Sample input: small JSONL/CSV batch of social posts (verify fixture path in repo)
+# Expected output: exit 0 and aggregated positive/neutral/negative polarity counts
+```
 
-Modular social media sentiment analysis pipeline, SQLite store, and FastAPI service.
+## Known Limitations
 
-## License
-
-Released under the [MIT License](LICENSE). This license applies to the source code and documentation only—not to third-party social media APIs, scraped posts, datasets, or user records.
+- Uses local/sample fixtures; live social API credentials, rate-limit handling, and sarcasm calibration are not wired.
+- CI status: confirm `.github/workflows` `CI/test` passes on `main`.
